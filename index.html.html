@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APEX MOTORS | Luxury, Sports & Electric Vehicles</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Rajdhani for sleek automotive headers -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for crisp automotive & UI icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Rajdhani', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#0B0D10',
+                        charcoal: '#14171D',
+                        gunmetal: '#1E232B',
+                        silver: '#D1D5DB',
+                        crimson: '#E11D48',
+                        amberGlow: '#F59E0B',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-obsidian text-gray-200 font-sans antialiased selection:bg-crimson selection:text-white overflow-x-hidden">
+
+    <!-- ==================== STICKY NAVIGATION BAR ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-obsidian/85 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-crimson to-amber-600 flex items-center justify-center shadow-lg shadow-crimson/30 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-gauge-high text-white text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="font-display text-2xl font-bold tracking-wider text-white">APEX<span class="text-crimson">MOTORS</span></span>
+                        <span class="block text-[10px] tracking-[0.25em] text-gray-400 uppercase -mt-1">Performance Gallery</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center space-x-8 text-sm font-medium">
+                    <a href="#home" class="text-gray-300 hover:text-white transition-colors">Home</a>
+                    <a href="#showcase" class="text-gray-300 hover:text-white transition-colors">Featured Cars</a>
+                    <a href="#showcase" onclick="filterCars('Sports')" class="text-gray-300 hover:text-white transition-colors">Categories</a>
+                    <a href="#performance" class="text-gray-300 hover:text-white transition-colors">Performance Specs</a>
+                    <a href="#test-drive" class="text-gray-300 hover:text-white transition-colors">Book a Test Drive</a>
+                    <a href="#contact" class="text-gray-300 hover:text-white transition-colors">Contact</a>
+                </nav>
+
+                <!-- Desktop CTA Button -->
+                <div class="hidden lg:flex items-center">
+                    <a href="#test-drive" class="px-5 py-2.5 rounded-xl bg-crimson hover:bg-rose-700 text-white text-sm font-semibold transition-all shadow-lg shadow-crimson/25 hover:shadow-crimson/40">
+                        Schedule Drive
+                    </a>
+                </div>
+
+                <!-- Mobile Hamburger Button -->
+                <div class="lg:hidden flex items-center">
+                    <button id="mobile-menu-btn" aria-label="Open Menu" class="p-3 rounded-xl bg-gunmetal text-gray-200 hover:text-white focus:outline-none border border-white/10">
+                        <i id="menu-icon" class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-charcoal border-b border-white/10 px-4 pt-2 pb-6 space-y-2">
+            <a href="#home" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-gray-200 hover:bg-gunmetal hover:text-white">Home</a>
+            <a href="#showcase" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-gray-200 hover:bg-gunmetal hover:text-white">Featured Cars</a>
+            <a href="#showcase" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-gray-200 hover:bg-gunmetal hover:text-white">Categories</a>
+            <a href="#performance" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-gray-200 hover:bg-gunmetal hover:text-white">Performance Specs</a>
+            <a href="#test-drive" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-gray-200 hover:bg-gunmetal hover:text-white">Book a Test Drive</a>
+            <a href="#contact" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-gray-200 hover:bg-gunmetal hover:text-white">Contact</a>
+            <div class="pt-2">
+                <a href="#test-drive" class="mobile-link block w-full text-center px-5 py-3 rounded-xl bg-crimson text-white font-semibold">
+                    Book Private Test Drive
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="home" class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+        <!-- Background Visuals & Subtle Carbon/Radial Accents -->
+        <div class="absolute inset-0 z-0">
+            <img 
+                src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=1920&q=80" 
+                onerror="this.onerror=null;this.src='https://placehold.co/1920x1080/14171D/E11D48?text=APEX+MOTORS+FLAGSHIP';"
+                alt="Luxury Supercar" 
+                class="w-full h-full object-cover object-center opacity-35 scale-105"
+            >
+            <div class="absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/90 to-obsidian/40"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-obsidian/60"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 w-full">
+            <div class="max-w-3xl">
+                <!-- Badge -->
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gunmetal/90 border border-white/15 mb-6">
+                    <span class="w-2 h-2 rounded-full bg-crimson animate-pulse"></span>
+                    <span class="text-xs font-semibold tracking-widest uppercase text-gray-300">2026 Collector & Hypercar Lineup</span>
+                </div>
+
+                <!-- Bold Typography -->
+                <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl font-bold text-white uppercase leading-[1.05] tracking-tight mb-6">
+                    Engineered Beyond <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-crimson via-rose-500 to-amber-500">Pure Adrenaline.</span>
+                </h1>
+
+                <p class="text-gray-300 text-lg sm:text-xl leading-relaxed mb-10 max-w-2xl">
+                    Discover an exclusive collection of bespoke hypercars, grand tourers, and next-generation electric flagships. Curated for collectors and driving purists.
+                </p>
+
+                <!-- Call-to-Action Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#showcase" class="px-8 py-4 rounded-xl bg-crimson hover:bg-rose-700 text-white font-semibold text-center transition-all shadow-xl shadow-crimson/30 flex items-center justify-center gap-2">
+                        <span>Explore Inventory</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <a href="#test-drive" class="px-8 py-4 rounded-xl bg-gunmetal/90 hover:bg-white/10 text-white font-semibold text-center border border-white/15 transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-steering-wheel text-amber-500"></i>
+                        <span>Book a Test Drive</span>
+                    </a>
+                </div>
+
+                <!-- Quick Hero Stats -->
+                <div class="grid grid-cols-3 gap-4 sm:gap-8 mt-14 pt-8 border-t border-white/10 max-w-xl">
+                    <div>
+                        <p class="font-display text-3xl sm:text-4xl font-bold text-white">218<span class="text-crimson text-xl">MPH</span></p>
+                        <p class="text-xs sm:text-sm text-gray-400 mt-1">Peak Track Velocity</p>
+                    </div>
+                    <div>
+                        <p class="font-display text-3xl sm:text-4xl font-bold text-white">1.9<span class="text-amber-500 text-xl">SEC</span></p>
+                        <p class="text-xs sm:text-sm text-gray-400 mt-1">Fastest 0–60 MPH</p>
+                    </div>
+                    <div>
+                        <p class="font-display text-3xl sm:text-4xl font-bold text-white">100<span class="text-crimson text-xl">%</span></p>
+                        <p class="text-xs sm:text-sm text-gray-400 mt-1">Certified Provenance</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FILTERABLE CAR SHOWCASE ==================== -->
+    <section id="showcase" class="py-24 bg-charcoal border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header & Category Filter Pills -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-12 gap-6">
+                <div>
+                    <span class="text-crimson font-semibold tracking-widest uppercase text-xs">Curated Fleet</span>
+                    <h2 class="font-display text-4xl sm:text-5xl font-bold text-white uppercase mt-2">Featured Vehicles</h2>
+                </div>
+
+                <!-- Filter Buttons -->
+                <div id="filter-buttons" class="flex flex-wrap gap-2 sm:gap-3">
+                    <button onclick="filterCars('All')" data-category="All" class="filter-btn active px-5 py-3 rounded-xl text-sm font-semibold bg-crimson text-white transition-all shadow-lg shadow-crimson/25">
+                        All Models
+                    </button>
+                    <button onclick="filterCars('Sports')" data-category="Sports" class="filter-btn px-5 py-3 rounded-xl text-sm font-semibold bg-gunmetal text-gray-300 hover:text-white border border-white/10 transition-all">
+                        Sports
+                    </button>
+                    <button onclick="filterCars('Luxury')" data-category="Luxury" class="filter-btn px-5 py-3 rounded-xl text-sm font-semibold bg-gunmetal text-gray-300 hover:text-white border border-white/10 transition-all">
+                        Luxury
+                    </button>
+                    <button onclick="filterCars('Electric')" data-category="Electric" class="filter-btn px-5 py-3 rounded-xl text-sm font-semibold bg-gunmetal text-gray-300 hover:text-white border border-white/10 transition-all">
+                        Electric
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dynamic Car Cards Grid -->
+            <div id="car-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Populated dynamically via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PERFORMANCE SPECS & WHY CHOOSE US ==================== -->
+    <section id="performance" class="py-24 bg-obsidian border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-amber-500 font-semibold tracking-widest uppercase text-xs">The Apex Standard</span>
+                <h2 class="font-display text-4xl sm:text-5xl font-bold text-white uppercase mt-2">Precision Engineering & Concierge Care</h2>
+                <p class="text-gray-400 mt-4 text-base sm:text-lg">
+                    Every vehicle in our showroom undergoes a 240-point telemetry inspection and comes backed by bespoke ownership privileges.
+                </p>
+            </div>
+
+            <!-- Features Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Feature 1 -->
+                <div class="p-7 rounded-2xl bg-charcoal border border-white/10 hover:border-crimson/50 transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-crimson/15 text-crimson flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold text-white uppercase mb-2">Track-Tested Telemetry</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Full dyno certification, battery health diagnostics, and verified service logs included with every model.
+                    </p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="p-7 rounded-2xl bg-charcoal border border-white/10 hover:border-amber-500/50 transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-amber-500/15 text-amber-500 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold text-white uppercase mb-2">5-Year Apex Warranty</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Comprehensive bumper-to-bumper powertrain and high-voltage EV architecture coverage nationwide.
+                    </p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="p-7 rounded-2xl bg-charcoal border border-white/10 hover:border-crimson/50 transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-crimson/15 text-crimson flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-truck-fast"></i>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold text-white uppercase mb-2">Enclosed Global Delivery</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Climate-controlled, GPS-monitored enclosed transport straight from our showroom floor to your driveway.
+                    </p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="p-7 rounded-2xl bg-charcoal border border-white/10 hover:border-amber-500/50 transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-amber-500/15 text-amber-500 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-gem"></i>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold text-white uppercase mb-2">Bespoke Tailoring</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Custom satin paint protection film, forged magnesium wheels, and hand-stitched Alcantara interiors.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Telemetry Comparison Banner -->
+            <div class="mt-14 p-8 sm:p-10 rounded-3xl bg-gradient-to-r from-charcoal via-gunmetal to-charcoal border border-white/10 flex flex-col lg:flex-row items-center justify-between gap-8">
+                <div class="max-w-xl">
+                    <span class="text-xs font-bold uppercase tracking-widest text-crimson">Live Showroom Telemetry</span>
+                    <h3 class="font-display text-3xl font-bold text-white uppercase mt-1">Compare Twin-Turbo V8 vs. Tri-Motor EV</h3>
+                    <p class="text-gray-400 text-sm mt-2">
+                        Whether you crave a 9,000 RPM naturally aspirated howl or instant 1,000+ lb-ft electric torque, our specialists tailor your test route.
+                    </p>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 w-full lg:w-auto">
+                    <div class="p-4 rounded-2xl bg-obsidian/80 border border-white/10 text-center">
+                        <span class="block text-xs text-gray-400 uppercase">Max Output</span>
+                        <span class="font-display text-2xl font-bold text-white">1,020 HP</span>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-obsidian/80 border border-white/10 text-center">
+                        <span class="block text-xs text-gray-400 uppercase">Aero Downforce</span>
+                        <span class="font-display text-2xl font-bold text-amber-500">860 KG</span>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-obsidian/80 border border-white/10 text-center col-span-2 sm:col-span-1">
+                        <span class="block text-xs text-gray-400 uppercase">EV Fast Charge</span>
+                        <span class="font-display text-2xl font-bold text-crimson">18 MIN</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== BOOK A TEST DRIVE SECTION ==================== -->
+    <section id="test-drive" class="py-24 bg-charcoal border-t border-white/5 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Info Column -->
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="text-crimson font-semibold tracking-widest uppercase text-xs">VIP Experience</span>
+                    <h2 class="font-display text-4xl sm:text-5xl font-bold text-white uppercase leading-tight">
+                        Command The Driver's Seat
+                    </h2>
+                    <p class="text-gray-400 leading-relaxed">
+                        Reserve a private, unaccompanied or specialist-guided canyon and highway drive. Select your preferred vehicle and date, and we will prepare the car to your exact driving mode settings.
+                    </p>
+
+                    <div class="space-y-4 pt-2">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-gunmetal border border-white/10 flex items-center justify-center text-crimson shrink-0 mt-1">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-semibold">Flagship Showroom</h4>
+                                <p class="text-sm text-gray-400">7400 Apex Boulevard, Beverly Hills, CA 90210</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-gunmetal border border-white/10 flex items-center justify-center text-amber-500 shrink-0 mt-1">
+                                <i class="fa-solid fa-clock"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-semibold">Private Appointments</h4>
+                                <p class="text-sm text-gray-400">Mon – Sun: 9:00 AM – 8:00 PM (After-hours upon request)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Interactive Booking Form -->
+                <div class="lg:col-span-7">
+                    <div class="p-6 sm:p-10 rounded-3xl bg-obsidian border border-white/10 shadow-2xl">
+                        <form id="booking-form" class="space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="fullName" class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">Full Name *</label>
+                                    <input type="text" id="fullName" required placeholder="Alex Mercer"
+                                        class="w-full px-4 py-3.5 rounded-xl bg-charcoal border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-crimson transition-colors">
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">Email Address *</label>
+                                    <input type="email" id="email" required placeholder="alex@example.com"
+                                        class="w-full px-4 py-3.5 rounded-xl bg-charcoal border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-crimson transition-colors">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="phone" class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">Phone Number *</label>
+                                    <input type="tel" id="phone" required placeholder="+1 (555) 234-5678"
+                                        class="w-full px-4 py-3.5 rounded-xl bg-charcoal border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-crimson transition-colors">
+                                </div>
+                                <div>
+                                    <label for="preferredDate" class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">Preferred Date *</label>
+                                    <input type="date" id="preferredDate" required
+                                        class="w-full px-4 py-3.5 rounded-xl bg-charcoal border border-white/10 text-white focus:outline-none focus:border-crimson transition-colors">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="carSelect" class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">Select Vehicle *</label>
+                                <select id="carSelect" required
+                                    class="w-full px-4 py-3.5 rounded-xl bg-charcoal border border-white/10 text-white focus:outline-none focus:border-crimson transition-colors">
+                                    <!-- Options populated via JS to sync with inventory -->
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="notes" class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">Special Requests (Optional)</label>
+                                <textarea id="notes" rows="2" placeholder="Track package briefing, trade-in appraisal, or financing options..."
+                                    class="w-full px-4 py-3 rounded-xl bg-charcoal border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-crimson transition-colors"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full py-4 rounded-xl bg-crimson hover:bg-rose-700 text-white font-bold uppercase tracking-wider transition-all shadow-lg shadow-crimson/30 flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-calendar-check"></i>
+                                <span>Confirm Test Drive Reservation</span>
+                            </button>
+                        </form>
+
+                        <!-- Instant Confirmation Feedback Message Box (Hidden by default) -->
+                        <div id="booking-confirmation" class="hidden mt-6 p-6 rounded-2xl bg-emerald-950/60 border border-emerald-500/40 text-emerald-200">
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 text-lg">
+                                    <i class="fa-solid fa-check"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h4 class="font-display text-xl font-bold text-white uppercase">Reservation Confirmed!</h4>
+                                    <p id="confirmation-details" class="text-sm text-emerald-200/90 mt-1 leading-relaxed"></p>
+                                    <button type="button" onclick="resetBookingForm()" class="mt-4 text-xs font-semibold uppercase tracking-wider text-emerald-400 hover:text-white underline">
+                                        Book Another Vehicle
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER / CONTACT SECTION ==================== -->
+    <footer id="contact" class="bg-obsidian border-t border-white/10 pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+                <!-- Brand Info -->
+                <div class="space-y-4">
+                    <a href="#home" class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-crimson flex items-center justify-center">
+                            <i class="fa-solid fa-gauge-high text-white"></i>
+                        </div>
+                        <span class="font-display text-2xl font-bold tracking-wider text-white">APEX<span class="text-crimson">MOTORS</span></span>
+                    </a>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Redefining automotive excellence with the world's finest supercars, luxury grand tourers, and high-performance electric vehicles.
+                    </p>
+                    <div class="flex gap-3 pt-2">
+                        <a href="#contact" aria-label="Instagram" class="w-10 h-10 rounded-xl bg-charcoal hover:bg-crimson text-gray-300 hover:text-white flex items-center justify-center transition-colors border border-white/10">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="#contact" aria-label="YouTube" class="w-10 h-10 rounded-xl bg-charcoal hover:bg-crimson text-gray-300 hover:text-white flex items-center justify-center transition-colors border border-white/10">
+                            <i class="fa-brands fa-youtube"></i>
+                        </a>
+                        <a href="#contact" aria-label="X Twitter" class="w-10 h-10 rounded-xl bg-charcoal hover:bg-crimson text-gray-300 hover:text-white flex items-center justify-center transition-colors border border-white/10">
+                            <i class="fa-brands fa-x-twitter"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-display text-lg font-bold text-white uppercase tracking-wider mb-4">Showroom</h4>
+                    <ul class="space-y-2.5 text-sm text-gray-400">
+                        <li><a href="#home" class="hover:text-white transition-colors">Home</a></li>
+                        <li><a href="#showcase" class="hover:text-white transition-colors">Featured Inventory</a></li>
+                        <li><a href="#performance" class="hover:text-white transition-colors">Performance Telemetry</a></li>
+                        <li><a href="#test-drive" class="hover:text-white transition-colors">Schedule Test Drive</a></li>
+                    </ul>
+                </div>
+
+                <!-- Categories -->
+                <div>
+                    <h4 class="font-display text-lg font-bold text-white uppercase tracking-wider mb-4">Categories</h4>
+                    <ul class="space-y-2.5 text-sm text-gray-400">
+                        <li><a href="#showcase" onclick="filterCars('Sports')" class="hover:text-white transition-colors">Track & Sports Cars</a></li>
+                        <li><a href="#showcase" onclick="filterCars('Luxury')" class="hover:text-white transition-colors">Bespoke Luxury Coupes</a></li>
+                        <li><a href="#showcase" onclick="filterCars('Electric')" class="hover:text-white transition-colors">Hyper Electric Vehicles</a></li>
+                        <li><a href="#test-drive" class="hover:text-white transition-colors">Consignment & Trade-In</a></li>
+                    </ul>
+                </div>
+
+                <!-- Direct Contact -->
+                <div>
+                    <h4 class="font-display text-lg font-bold text-white uppercase tracking-wider mb-4">Concierge Desk</h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-phone text-crimson"></i>
+                            <span>+1 (800) 555-APEX</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-envelope text-crimson"></i>
+                            <span>concierge@apexmotors.com</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-map-pin text-crimson mt-1"></i>
+                            <span>7400 Apex Blvd, Beverly Hills, CA</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500 gap-4">
+                <p>&copy; 2026 APEX MOTORS International. All rights reserved.</p>
+                <div class="flex gap-6">
+                    <a href="#contact" class="hover:text-gray-300">Privacy Policy</a>
+                    <a href="#contact" class="hover:text-gray-300">Terms of Service</a>
+                    <a href="#contact" class="hover:text-gray-300">Certified Pre-Owned</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== VIEW DETAILS MODAL POPUP ==================== -->
+    <div id="car-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="relative w-full max-w-3xl rounded-3xl bg-charcoal border border-white/15 shadow-2xl overflow-hidden animate-fadeIn max-h-[90vh] overflow-y-auto">
+            <!-- Close Button -->
+            <button onclick="closeModal()" aria-label="Close Modal" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-obsidian/80 hover:bg-crimson text-white flex items-center justify-center transition-colors border border-white/15">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+
+            <!-- Modal Image -->
+            <div class="relative h-64 sm:h-80 w-full bg-obsidian">
+                <img id="modal-img" src="" alt="Car Detail" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-transparent to-transparent"></div>
+                <span id="modal-badge" class="absolute top-4 left-4 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-crimson text-white"></span>
+            </div>
+
+            <!-- Modal Content -->
+            <div class="p-6 sm:p-8 -mt-6 relative">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                    <div>
+                        <p id="modal-brand" class="text-xs font-bold uppercase tracking-widest text-amber-500"></p>
+                        <h3 id="modal-title" class="font-display text-3xl sm:text-4xl font-bold text-white uppercase"></h3>
+                    </div>
+                    <div class="sm:text-right">
+                        <span class="text-xs text-gray-400 block">Starting MSRP</span>
+                        <span id="modal-price" class="font-display text-3xl font-bold text-crimson"></span>
+                    </div>
+                </div>
+
+                <p id="modal-desc" class="text-gray-300 text-sm sm:text-base leading-relaxed mb-6"></p>
+
+                <!-- Detailed Spec Grid -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
+                    <div class="p-3.5 rounded-2xl bg-obsidian border border-white/10">
+                        <span class="text-[11px] uppercase text-gray-400 block">Top Speed</span>
+                        <span id="modal-speed" class="font-display text-xl font-bold text-white"></span>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-obsidian border border-white/10">
+                        <span class="text-[11px] uppercase text-gray-400 block">0–60 MPH</span>
+                        <span id="modal-accel" class="font-display text-xl font-bold text-amber-500"></span>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-obsidian border border-white/10">
+                        <span class="text-[11px] uppercase text-gray-400 block">Horsepower</span>
+                        <span id="modal-hp" class="font-display text-xl font-bold text-white"></span>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-obsidian border border-white/10">
+                        <span class="text-[11px] uppercase text-gray-400 block">Powertrain</span>
+                        <span id="modal-engine" class="font-display text-lg font-bold text-crimson"></span>
+                    </div>
+                </div>
+
+                <!-- Modal Actions -->
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <button id="modal-book-btn" class="flex-1 py-4 rounded-xl bg-crimson hover:bg-rose-700 text-white font-bold uppercase tracking-wider transition-all text-center">
+                        Book Test Drive For This Model
+                    </button>
+                    <button onclick="closeModal()" class="px-6 py-4 rounded-xl bg-gunmetal hover:bg-white/10 text-gray-200 font-semibold border border-white/10 transition-all">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // 1. Curated Showroom Inventory Data
+        const carsData = [
+            {
+                id: 1,
+                brand: "Porsche",
+                model: "911 GT3 RS Weissach",
+                category: "Sports",
+                price: "$241,300",
+                topSpeed: "184 MPH",
+                zeroToSixty: "3.0s",
+                horsepower: "518 HP",
+                engine: "4.0L Flat-6",
+                image: "https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?auto=format&fit=crop&w=900&q=80",
+                description: "Built for uncompromising circuit dominance, featuring active DRS aerodynamics, lightweight forged magnesium wheels, and a razor-sharp 9,000 RPM naturally aspirated boxer engine."
+            },
+            {
+                id: 2,
+                brand: "Aston Martin",
+                model: "DBS 770 Ultimate",
+                category: "Luxury",
+                price: "$387,600",
+                topSpeed: "211 MPH",
+                zeroToSixty: "3.2s",
+                horsepower: "759 HP",
+                engine: "5.2L V12 Twin-Turbo",
+                image: "https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?auto=format&fit=crop&w=900&q=80",
+                description: "The pinnacle of British grand touring craftsmanship. Hand-finished semi-aniline leather meets ferocious twin-turbo V12 authority and carbon-ceramic stopping power."
+            },
+            {
+                id: 3,
+                brand: "Porsche",
+                model: "Taycan Turbo GT",
+                category: "Electric",
+                price: "$230,000",
+                topSpeed: "190 MPH",
+                zeroToSixty: "2.1s",
+                horsepower: "1,019 HP",
+                engine: "Dual-Motor 800V EV",
+                image: "https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=900&q=80",
+                description: "Next-generation electric hyper-sedan delivering Attack Mode surge capability, active ride suspension, and rapid 18-minute DC fast charging."
+            },
+            {
+                id: 4,
+                brand: "Ferrari",
+                model: "296 GTB Assetto Fiorano",
+                category: "Sports",
+                price: "$342,205",
+                topSpeed: "205 MPH",
+                zeroToSixty: "2.7s",
+                horsepower: "819 HP",
+                engine: "3.0L V6 Hybrid",
+                image: "https://images.unsplash.com/photo-1592198084033-aade902d1aae?auto=format&fit=crop&w=900&q=80",
+                description: "Mid-rear-engined Berlinetta pairing a high-revving 120-degree V6 with an axial flux electric motor for instantaneous throttle response and unmistakable Maranello acoustics."
+            },
+            {
+                id: 5,
+                brand: "Rolls-Royce",
+                model: "Spectre Black Badge",
+                category: "Electric",
+                price: "$422,750",
+                topSpeed: "155 MPH",
+                zeroToSixty: "4.2s",
+                horsepower: "577 HP",
+                engine: "Dual-Motor Whisper EV",
+                image: "https://images.unsplash.com/photo-1631295868223-63265b40d9e4?auto=format&fit=crop&w=900&q=80",
+                description: "The world's first ultra-luxury electric super coupe. Glides effortlessly on Planar suspension beneath a bespoke Starlight headliner and illuminated fascia."
+            },
+            {
+                id: 6,
+                brand: "Bentley",
+                model: "Continental GT Speed",
+                category: "Luxury",
+                price: "$302,100",
+                topSpeed: "208 MPH",
+                zeroToSixty: "3.1s",
+                horsepower: "771 HP",
+                engine: "4.0L V8 Ultra-Hybrid",
+                image: "https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=900&q=80",
+                description: "Sculpted coachwork paired with diamond-quilted Mulliner hide, rotating three-sided dashboard display, and all-wheel steering agility."
+            }
+        ];
+
+        // 2. DOM References
+        const carGrid = document.getElementById('car-grid');
+        const carSelect = document.getElementById('carSelect');
+        const modal = document.getElementById('car-modal');
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+
+        // 3. Render Car Cards into Grid
+        function renderCars(category = 'All') {
+            const filtered = category === 'All' 
+                ? carsData 
+                : carsData.filter(car => car.category === category);
+
+            carGrid.innerHTML = filtered.map(car => `
+                <article class="group rounded-3xl bg-obsidian border border-white/10 hover:border-crimson/60 overflow-hidden transition-all duration-300 flex flex-col justify-between shadow-xl hover:-translate-y-1">
+                    <div>
+                        <!-- Image Container -->
+                        <div class="relative h-56 overflow-hidden bg-gunmetal">
+                            <img 
+                                src="${car.image}" 
+                                onerror="this.onerror=null;this.src='https://placehold.co/800x500/1E232B/D1D5DB?text=${encodeURIComponent(car.brand + ' ' + car.model)}';"
+                                alt="${car.brand} ${car.model}" 
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-transparent opacity-80"></div>
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-obsidian/85 backdrop-blur-md text-white border border-white/15">
+                                ${car.category}
+                            </span>
+                            <span class="absolute bottom-3 right-4 font-display text-2xl font-bold text-white drop-shadow">
+                                ${car.price}
+                            </span>
+                        </div>
+
+                        <!-- Card Info -->
+                        <div class="p-6">
+                            <p class="text-xs font-bold uppercase tracking-widest text-amber-500">${car.brand}</p>
+                            <h3 class="font-display text-2xl font-bold text-white uppercase mt-0.5 mb-5">${car.model}</h3>
+
+                            <!-- Performance Telemetry Row -->
+                            <div class="grid grid-cols-3 gap-2 p-3 rounded-2xl bg-charcoal border border-white/5 text-center">
+                                <div>
+                                    <span class="block text-[10px] uppercase text-gray-400">Top Speed</span>
+                                    <span class="font-display text-base font-bold text-white">${car.topSpeed}</span>
+                                </div>
+                                <div class="border-x border-white/10">
+                                    <span class="block text-[10px] uppercase text-gray-400">0–60 MPH</span>
+                                    <span class="font-display text-base font-bold text-crimson">${car.zeroToSixty}</span>
+                                </div>
+                                <div>
+                                    <span class="block text-[10px] uppercase text-gray-400">Power</span>
+                                    <span class="font-display text-base font-bold text-white">${car.horsepower}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card Footer Action -->
+                    <div class="px-6 pb-6 pt-1">
+                        <button onclick="openModal(${car.id})" class="w-full py-3.5 rounded-xl bg-gunmetal hover:bg-crimson text-white text-sm font-semibold transition-colors flex items-center justify-center gap-2 border border-white/10 hover:border-crimson">
+                            <span>View Details</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // 4. Filter Cars & Update Active Tab Styling
+        function filterCars(category) {
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => {
+                if (btn.dataset.category === category) {
+                    btn.classList.remove('bg-gunmetal', 'text-gray-300', 'border', 'border-white/10');
+                    btn.classList.add('bg-crimson', 'text-white', 'shadow-lg', 'shadow-crimson/25');
+                } else {
+                    btn.classList.remove('bg-crimson', 'text-white', 'shadow-lg', 'shadow-crimson/25');
+                    btn.classList.add('bg-gunmetal', 'text-gray-300', 'border', 'border-white/10');
+                }
+            });
+            renderCars(category);
+        }
+
+        // 5. Populate Test Drive Select Dropdown
+        function populateCarSelect() {
+            carSelect.innerHTML = carsData.map(car => 
+                `<option value="${car.brand} ${car.model}">${car.brand} ${car.model} (${car.category} — ${car.price})</option>`
+            ).join('');
+        }
+
+        // 6. Modal Open / Close Logic
+        function openModal(carId) {
+            const car = carsData.find(c => c.id === carId);
+            if (!car) return;
+
+            document.getElementById('modal-img').src = car.image;
+            document.getElementById('modal-badge').textContent = car.category;
+            document.getElementById('modal-brand').textContent = car.brand;
+            document.getElementById('modal-title').textContent = car.model;
+            document.getElementById('modal-price').textContent = car.price;
+            document.getElementById('modal-desc').textContent = car.description;
+            document.getElementById('modal-speed').textContent = car.topSpeed;
+            document.getElementById('modal-accel').textContent = car.zeroToSixty;
+            document.getElementById('modal-hp').textContent = car.horsepower;
+            document.getElementById('modal-engine').textContent = car.engine;
+
+            // Link modal CTA to pre-select this car in the Test Drive form
+            document.getElementById('modal-book-btn').onclick = function() {
+                carSelect.value = `${car.brand} ${car.model}`;
+                closeModal();
+                document.getElementById('test-drive').scrollIntoView({ behavior: 'smooth' });
+            };
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        // Close modal when clicking backdrop or pressing Escape
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+        });
+
+        // 7. Mobile Menu Toggle
+        mobileMenuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.toggle('hidden');
+            menuIcon.className = isHidden ? 'fa-solid fa-bars text-xl' : 'fa-solid fa-xmark text-xl';
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.className = 'fa-solid fa-bars text-xl';
+            });
+        });
+
+        // 8. Interactive Test Drive Booking Form Handler
+        const bookingForm = document.getElementById('booking-form');
+        const confirmationBox = document.getElementById('booking-confirmation');
+        const confirmationDetails = document.getElementById('confirmation-details');
+
+        // Set minimum date to today
+        const dateInput = document.getElementById('preferredDate');
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.setAttribute('min', today);
+        dateInput.value = today;
+
+        bookingForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('fullName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const car = carSelect.value;
+            const date = dateInput.value;
+
+            confirmationDetails.innerHTML = `
+                Thank you, <strong class="text-white">${name}</strong>. Your private test drive for the 
+                <strong class="text-amber-400">${car}</strong> is scheduled for <strong class="text-white">${date}</strong>. 
+                A VIP concierge dossier has been dispatched to <span class="underline">${email}</span>.
+            `;
+
+            bookingForm.classList.add('hidden');
+            confirmationBox.classList.remove('hidden');
+        });
+
+        function resetBookingForm() {
+            bookingForm.reset();
+            dateInput.value = today;
+            confirmationBox.classList.add('hidden');
+            bookingForm.classList.remove('hidden');
+        }
+
+        // Initialize Page
+        renderCars('All');
+        populateCarSelect();
+    </script>
+</body>
+</html>
